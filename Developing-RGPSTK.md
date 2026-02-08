@@ -14,15 +14,7 @@ This directory contains the source for the library. Library header files for use
 
 ### /test
 
-This directory contains tests to run with CTest. Tests should be a single source file with no headers. Adding additional tests is done through editing `test/CMakeLists.txt` and appending according to the following template.
-
-```cmake
-add_executable(test_new test_new.c)
-target_link_libraries(test_new PRIVATE rgpstk)
-add_test(NAME test_new COMMAND test_new)
-```
-
-This is to add a `test_new` test. All tests should be snake_cased and prefixed with `test_`. The source file should be the test name with the `.c` extension.
+This directory contains tests to run with CTest. Tests should be a single source file with no headers. Adding additional tests is done through creating a test such as `test/tests/test_example.c`, adding the test function from the source file to `test/tests/tests.h`, and adding a line to `tests/src/test_runner.c`.
 
 ### /tools
 
