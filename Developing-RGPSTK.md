@@ -4,7 +4,7 @@ A guide to the RGPSTK source (see [Library](https://github.com/Roocatt/rgpstk/wi
 
 ## General Info
 
-All code should be C written to the C11 standard, and styled according to OpenBSD's `style(9)`.
+All code should be C written to the C11 standard, and styled according to OpenBSD's `style(9)`. CMake is used as a build tool.
 
 ## Code structure
 
