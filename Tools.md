@@ -1,6 +1,4 @@
-# Tools
-
-## nmea_checksum
+# nmea_checksum
 
 A tool which can be used to validate or calculate NMEA 0183 checksums. Simply pass it the arguments 'calc' or 'valid' based on desired functionality, and the message to validate. See the example below.
 
@@ -13,6 +11,6 @@ roos@Roos-MacBook-Pro:rgpstk> ./build/rgpstk_nmea_checksum calc "\$GPGGA,092750.
 76
 ```
 
-## nmea_parser
+# nmea_parser
 
 A command line tool for parsing NMEA 0183 data.
