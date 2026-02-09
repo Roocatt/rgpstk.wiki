@@ -6,7 +6,8 @@ A guide to using the RGPSTK library.
 
 ```sh
 # Generate build files with CMake
-# Optional: Add -DUSE_PICO_LIB=1 to target the Raspberry Pi Pico. See the `Raspberry Pi Pico` section for details.
+# Optional: Add -DUSE_PICO_LIB=1 to target the Raspberry Pi Pico. See the
+# `Raspberry Pi Pico` section for details.
 cmake .
 
 # Build
