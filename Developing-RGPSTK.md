@@ -2,7 +2,7 @@ A guide to the RGPSTK source (see [Library](https://github.com/Roocatt/rgpstk/wi
 
 ## General Info
 
-All code should be C written to the C99 standard, and styled according to OpenBSD's `style(9)`. Even with all RGPSTK code written to the C99 standard, if building for the Raspberry Pi Pico, CMake will configure the compiler to use the C11 standard for compatibility with the Pico C SDK. CMake is used as a build tool.
+All code should be C written to the C99 standard, and styled according to OpenBSD's `style(9)`. Even with all RGPSTK code written to the C99 standard, if building for the Raspberry Pi Pico, CMake will configure the compiler to use the C11 standard for compatibility with the Pico C SDK. Tests and tools are not compiled if building with the Pico SDK. CMake is used as a build tool.
 
 ## Code structure
 
