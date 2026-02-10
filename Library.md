@@ -89,15 +89,19 @@ Library functionality for handling NMEA 0183 messages.
 
 ```c
 double	rgpstk_nmea_dm2d(double);
-int	rgpstk_checksum_calculate(const char *, uint8_t, uint8_t *);
+int	rgpstk_nmea_checksum_calculate(const char *, uint8_t, uint8_t *);
 
 bool	rgpstk_nmea_message_has_lat_long(const rgpstk_nmea_message_t *);
-int	rgpstk_nmea_gps_get_lat_long_gga(const rgpstk_nmea_message_t *, rgpstk_geo_coordinate_t *, rgpstk_geo_coordinate_t *);
-int	rgpstk_nmea_gps_get_lat_long_gll(const rgpstk_nmea_message_t *, rgpstk_geo_coordinate_t *, rgpstk_geo_coordinate_t *);
-int	rgpstk_nmea_gps_get_lat_long(const rgpstk_nmea_message_t *, rgpstk_geo_coordinate_t *, rgpstk_geo_coordinate_t *);
+int	rgpstk_nmea_message_lat_long(const rgpstk_nmea_message_t *, rgpstk_geo_coordinate_t *, rgpstk_geo_coordinate_t *);
+int	rgpstk_nmea_gga_lat_long(const rgpstk_nmea_message_t *, rgpstk_geo_coordinate_t *, rgpstk_geo_coordinate_t *);
+int	rgpstk_nmea_gll_lat_long(const rgpstk_nmea_message_t *, rgpstk_geo_coordinate_t *, rgpstk_geo_coordinate_t *);
+
+int	rgpstk_nmea_gsv(const rgpstk_nmea_message_t *, rgpstk_nmea_gsv_t *);
+int	rgpstk_nmea_gsv_sv(const rgpstk_nmea_message_t *, const rgpstk_nmea_gsv_t *, uint8_t, rgpstk_nmea_gsv_sv_t *);
 
 int	rgpstk_nmea_message_load(const char *, uint8_t, rgpstk_nmea_message_t *);
 void	rgpstk_nmea_message_free(rgpstk_nmea_message_t *);
+
 ```
 
 ## Loading/Parsing Messages
@@ -112,10 +116,28 @@ Free any allocated memory held within a `rgpstk_nmea_message_t`. The `rgpstk_nme
 
 ## Conversions and Calculations
 
-### rgpstk_checksum_calculate
+### rgpstk_nmea_checksum_calculate
 
 `rgpstk_checksum_calculate` is used to calculate an NMEA checksum.
 
 ### rgpstk_nmea_dm2d
 
 For converting the NMEA coordinate format of degrees and minutes (`dddmm.mmmm` where `d` is degrees and `m` is minutes) to just degrees.
+
+## 'GGA' and 'GLL' Sentences
+
+### rgpstk_nmea_message_has_lat_long
+
+Check if a message holds latitude and longitude data.
+
+### rgpstk_nmea_message_lat_long
+
+Generic latitude and longitude retrieval function. This will delegate to the appropriate specific retrieval function.
+
+### rgpstk_nmea_gga_lat_long
+
+Retrieve latitude and longitude from a GGA NMEA 0183 message.
+
+### rgpstk_nmea_gll_lat_long
+
+Retrieve latitude and longitude from a GGA NMEA 0183 message.
